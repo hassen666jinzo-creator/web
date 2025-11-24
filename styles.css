@@ -1,0 +1,226 @@
+/* styles.css */
+
+/* Paleta inspirada en el escudo de Aguascalientes */
+:root {
+  --azul: #002c58;         /* Fondo y bordura */
+  --plata: #E6E6E6;        /* Elementos claros */
+  --oro: #FFD700;          /* Detalles dorados */
+  --rojo: #CC0000;         /* Acentos cálidos */
+  --purpura: #800080;      /* Uvas */
+  --verde: #228B22;        /* Hojas */
+  --gris-oscuro: #4D4D4D;  /* Metales / textos secundarios */
+
+  /* Sistema de tema */
+  --bg: #4687d6;           /* Azul muy oscuro para fondo general */
+  --surface: #0d163b;      /* Azul profundo para secciones */
+  --card: #12385F;         /* Tarjetas */
+  --text: #F5F7FA;         /* Texto principal */
+  --text-muted: #C7D1E0;   /* Texto secundario */
+  --accent: var(--oro);    /* Acentos */
+  --link: var(--oro);
+  --link-hover: #E6B800;
+}
+
+/* Reset moderno y tipografía */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 20% -10%, #154A86 0%, var(--bg) 45%, #6aabfa 100%);
+}
+
+img { max-width: 100%; display: block; border-radius: 12px; }
+
+
+
+/* Hero */
+header.hero {
+  background: linear-gradient(160deg, rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url("hero-ags.jpg") center/cover no-repeat;
+  padding: 25px 24px;
+  text-align: center;
+  border-bottom: 2px solid rgba(255, 215, 0, 0.25);
+  margin-top: 10px; /* Ajusta según la altura del menú */
+
+}
+.logo { width: 100px; height: 100px; object-fit: contain; text-align: center; }
+header.hero h1 {
+  margin: 10px 0 8px;
+  font-size: clamp(28px, 6vw, 42px);
+  letter-spacing: 0.4px;
+}
+
+header.hero p {
+  margin: 0 auto;
+  max-width: 600px;
+  color: var(--text-muted);
+}
+
+/* Secciones genéricas */
+.content-section {
+  padding: 48px 24px;
+  background: transparent;
+}
+.container { max-width: 1100px; margin: 0 auto; }
+.content-section h2 {
+  font-size: clamp(22px, 4.5vw, 32px);
+  margin: 0 0 8px;
+  color: var(--accent);
+}
+.section-description { color: var(--text-muted); margin-bottom: 24px; }
+
+/* Layouts */
+.about-flex {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: start;
+}
+.ags-image { box-shadow: 0 12px 40px rgba(0,0,0,0.35); }
+
+.food-grid, .landmark-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+/* Tarjetas */
+.food-item, .landmark-item {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.food-item:hover, .landmark-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+  border-color: rgba(255, 215, 0, 0.35);
+}
+
+.food-item h3, .landmark-item h3 {
+  margin: 12px 0 8px;
+  color: #FFDE6A; /* oro iluminado para títulos de tarjetas */
+}
+.food-item p, .landmark-item p { color: var(--text-muted); }
+
+/* Enlaces */
+a {
+  color: var(--link);
+  text-decoration: none;
+  font-weight: 600;
+}
+a:hover { color: var(--link-hover); text-decoration: underline; }
+
+/* Etiquetas de rutas / pill */
+.route-info a {
+  display: inline-block;
+  background: rgba(255, 215, 0, 0.13);
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  color: var(--accent);
+  padding: 8px 12px;
+  border-radius: 999px;
+}
+
+/* Footer */
+footer {
+  padding: 24px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  background: #222c49;
+  color: var(--text-muted);
+  text-align: center;
+}
+footer a { color: var(--accent); }
+
+/* Accesibilidad y responsivo */
+.logo-container { display: inline-block; }
+.about-text p { line-height: 1.6; }
+@media (max-width: 860px) {
+  .about-flex { grid-template-columns: 1fr; }
+}
+
+
+
+
+
+/* Menú fijo superior  danteoh */
+.menu {
+  position: fixed;       /* Se queda estático */
+  top: 0;                /* Pegado arriba */
+  left: 0;
+  width: 100%;           /* Ocupa todo el ancho */
+  background: #146ac0;   /* Azul inspirado en el escudo */
+  z-index: 1000;         /* Encima del resto */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.menu li a {
+  color: #FFD700;        /* Dorado */
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.menu li a:hover {
+  color: #E6E6E6;        /* Plata al pasar el mouse */
+}
+
+
+
+
+
+.triple-section {
+  display: flex;              /* Activa el diseño en fila */
+  justify-content: space-between; /* Espacio entre elementos */
+  align-items: center;        /* Centra verticalmente */
+  gap: 20px;                  /* Espacio entre secciones */
+  padding: 20px;
+}
+
+.triple-section .left,
+.triple-section .center,
+.triple-section .right {
+  flex: 1;                    /* Cada sección ocupa espacio proporcional */
+  text-align: center;
+}
+
+.triple-section img {
+  max-width: 100%;            /* Imagen responsiva */
+  height: auto;
+  border-radius: 8px;         /* Opcional: esquinas redondeadas */
+}
+
+
+@media (max-width: 768px) {
+  .triple-section {
+    flex-direction: column;
+  }
+}
+
+
+  .cajablanca {
+    height: 150px;   /* altura de 300 píxeles */
+    width: 100%;     /* ocupa todo el ancho disponible */
+    background-color: lightblue; /* color de fondo para que se vea */
+  }
+
+
+  .cajaseparador{
+    height: 130px;   /* altura de 300 píxeles */
+    width: 100%;     /* ocupa todo el ancho disponible */
+    background-color: transparent; /* fondo transparente */
+    border: 3px solid transparent; /* borde transparente */
+
+
+  }
